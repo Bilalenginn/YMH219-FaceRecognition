@@ -35,6 +35,14 @@ public static class ImageUtils
         Cv2.Resize(src, dst, new CvSize(maxWidth, (int)(src.Height * scale)));
         return dst;
     }
+    // OpenCvSharp4.Extensions paketine gerek kalmadan Mat -> Bitmap dönüşümü
+    public static Bitmap ToBitmap(Mat mat)
+    {
+        Cv2.ImEncode(".bmp", mat, out byte[] buffer);
+        using var stream = new MemoryStream(buffer);
+        using var temp = new Bitmap(stream);
+        return new Bitmap(temp); // akıştan bağımsız bir kopya döndürür
+    }
 
     // Dosya yolunda Türkçe karakter olsa bile çalışsın diye baytlardan çözülür
     public static Mat LoadColor(string path)
