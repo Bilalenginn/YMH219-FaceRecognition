@@ -368,6 +368,7 @@ public partial class Form1 : Form
     {
         Bitmap bmp = ImageUtils.ToBitmap(image);
 
+
         using (var g = Graphics.FromImage(bmp))
         using (var font = new Font("Segoe UI", 12, FontStyle.Bold))
         {
